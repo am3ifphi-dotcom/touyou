@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+:root {
+  --site-blue: #1e4f8f;
+  --site-blue-dark: #163b6b;
+  --site-bg: #eef2f6;
+  --chalk: #efe9d6;
+  --board: #1b3a2a;
+  --board-dark: #0a0f0c;
+  --gold: #f2d06b;
+  --paper: #fbf8ef;
+}
+
+html,
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* ---------- 公式サイト ---------- */
+.site {
+  background: var(--site-bg);
+  color: #222;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.site a {
+  color: var(--site-blue);
+}
+.site-nav a {
+  color: #fff;
+}
+.site h2.sec {
+  border-left: 6px solid var(--site-blue);
+  background: #f4f7fb;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 1.5rem 0 1rem;
+}
+.site h3.sub {
+  border-bottom: 2px dotted #b9c6d6;
+  padding-bottom: 4px;
+  font-weight: 700;
+  margin: 1.2rem 0 0.6rem;
+}
+.site table.plain {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.site table.plain th,
+.site table.plain td {
+  border: 1px solid #ccd5e0;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.site table.plain th {
+  background: #e9eff6;
+  width: 30%;
+  font-weight: 600;
+}
+.banner {
+  display: block;
+  border: 1px solid #c8d2de;
+  background: linear-gradient(#fff, #e9eff6);
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--site-blue);
+  text-decoration: none;
+  border-radius: 3px;
+}
+.banner:hover {
+  background: linear-gradient(#fff, #d9e4f1);
+}
+.seg {
+  font-family: "Courier New", monospace;
+  background: #101410;
+  color: #6cff6c;
+  letter-spacing: 3px;
+  padding: 2px 8px;
+  border: 2px inset #555;
+  font-size: 0.95rem;
+  text-shadow: 0 0 4px #4f4;
+}
+.acro-letter {
+  transition: color 0.4s, text-shadow 0.4s;
+}
+.acro-letter.on {
+  color: #b8860b;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(242, 208, 107, 0.8);
+  cursor: pointer;
+}
+.hidden-ink {
+  color: #fff;
+}
+.hidden-ink::selection {
+  color: #fff;
+  background: #1e4f8f;
+}
+
+/* ✝ ナビ */
+@keyframes glitch {
+  0%, 92%, 100% { transform: translate(0, 0); opacity: 1; text-shadow: none; }
+  93% { transform: translate(-1px, 1px); opacity: 0.6; text-shadow: 2px 0 #f0c; }
+  95% { transform: translate(1px, -1px); opacity: 0.9; text-shadow: -2px 0 #0ff; }
+  97% { transform: translate(0, 1px); opacity: 0.4; }
+}
+.glitch {
+  animation: glitch 3.5s infinite;
+  display: inline-block;
+}
+@keyframes crossglow {
+  0%, 100% { text-shadow: 0 0 4px rgba(242, 208, 107, 0.3); }
+  50% { text-shadow: 0 0 14px rgba(242, 208, 107, 0.9), 0 0 30px rgba(242, 208, 107, 0.4); }
+}
+.cross {
+  color: var(--gold);
+  animation: crossglow 2.4s ease-in-out infinite;
+}
+
+/* ---------- 北棟（黒板） ---------- */
+.hub {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.05), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(255, 255, 255, 0.04), transparent 50%),
+    var(--board);
+  color: var(--chalk);
+  min-height: 100vh;
+  transition: background 0.8s ease, color 0.8s ease;
+}
+.hub[data-lights="off"] {
+  background: radial-gradient(ellipse at 50% 0%, #121a16 0%, var(--board-dark) 70%);
+  color: #9aa39a;
+}
+.hub a {
+  color: inherit;
+}
+.chalk {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.chalk-h {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.12);
+}
+.card {
+  border: 1px dashed rgba(239, 233, 214, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(239, 233, 214, 0.7);
+}
+.hub[data-lights="off"] .card {
+  border-color: rgba(154, 163, 154, 0.25);
+}
+.night-only {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.3s;
+  pointer-events: none;
+}
+.hub[data-lights="off"] .night-only {
+  opacity: 1;
+  pointer-events: auto;
+  color: #d6f7c0;
+  text-shadow: 0 0 6px rgba(190, 255, 160, 0.9), 0 0 22px rgba(120, 255, 120, 0.5);
+}
+.day-only {
+  transition: opacity 0.8s ease;
+}
+.hub[data-lights="off"] .day-only {
+  opacity: 0.25;
+}
+.btn {
+  border: 1px solid rgba(239, 233, 214, 0.6);
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 0.95rem;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-gold {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.paper {
+  background: var(--paper);
+  color: #1a1a1a;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+}
+.marker {
+  font-weight: 900;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: inline-block;
+  max-width: 85%;
+}
+.bubble.hint {
+  border: 1px solid rgba(242, 208, 107, 0.5);
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in {
+  animation: fadein 0.5s ease both;
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.blink {
+  animation: blink 1s step-end infinite;
+}
+.live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e53e3e;
+  box-shadow: 0 0 8px #e53e3e;
+  animation: blink 1.4s infinite;
+}
+.rec-row {
+  font-family: "Courier New", monospace;
+}
+@keyframes rise {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-40px); opacity: 0; }
+}
+.rise {
+  animation: rise 1.4s ease-out forwards;
+}
+
+/* 印刷すると出てくる✝（粋） */
+.print-only {
+  display: none;
+}
+@media print {
+  .print-only {
+    display: block;
+    text-align: center;
+    font-size: 3rem;
+  }
+}
